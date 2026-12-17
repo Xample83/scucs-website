@@ -1,11 +1,15 @@
 ---
-const formAction = import.meta.env.PUBLIC_FORMSPREE_LANDLORD_FUND_URL?.trim() || "";
-const formReady = Boolean(formAction);
+const isGitHubPagesPreview = process.env.GITHUB_PAGES === "true";
+const formAction =
+  import.meta.env.PUBLIC_LANDLORD_FUND_API_URL?.trim() || "/api/landlord-fund";
+const formReady = !isGitHubPagesPreview;
 
 const inputClass =
   "mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-base text-[var(--color-ink)] shadow-sm focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/30";
 const labelClass = "block text-sm font-semibold text-brand-primary";
 const sectionClass = "rounded-lg border border-slate-200 bg-white p-5 shadow-sm sm:p-6";
+const nestedFieldsetClass = "min-w-0 border-0 p-0";
+const nestedLegendClass = "float-left mb-2 w-full px-0 text-sm font-semibold text-brand-primary";
 ---
 
 {
@@ -14,7 +18,7 @@ const sectionClass = "rounded-lg border border-slate-200 bg-white p-5 shadow-sm 
       class="mb-6 rounded-lg border border-brand-accent/40 bg-brand-accent/10 px-4 py-3 text-base text-[var(--color-ink)]"
       role="status"
     >
-      Online submissions are not live yet. Once Formspree is connected, applications will be delivered to{" "}
+      Online submissions are not available on this preview site. On the live site, applications are delivered to{" "}
       <a href="mailto:landlordfund@scucs.org" class="font-semibold text-brand-primary hover:underline">
         landlordfund@scucs.org
       </a>
@@ -24,7 +28,13 @@ const sectionClass = "rounded-lg border border-slate-200 bg-white p-5 shadow-sm 
 }
 
 <div id="rmf-success" class="hidden rounded-lg border border-brand-primary/30 bg-brand-sky/10 px-5 py-6" role="status">
-  <h3 class="text-xl font-bold text-brand-primary">Application received</h3>
+  <h3
+    id="rmf-success-heading"
+    class="text-xl font-bold text-brand-primary"
+    tabindex="-1"
+  >
+    Application received
+  </h3>
   <p class="mt-3 text-base leading-relaxed text-[var(--color-ink)]">
     Your Risk Mitigation Fund application has been successfully submitted to SCUCS. A member of the SCUCS team will
     review your application and contact you if additional information or documentation is needed. Please do not submit
@@ -40,7 +50,6 @@ const sectionClass = "rounded-lg border border-slate-200 bg-white p-5 shadow-sm 
   action={formReady ? formAction : undefined}
   data-form-ready={formReady ? "true" : "false"}
 >
-  <input type="hidden" name="_subject" value="Risk Mitigation Fund Application" />
   {/* Honeypot — leave empty */}
   <div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
     <label for="rmf-website">Website</label>
@@ -52,9 +61,18 @@ const sectionClass = "rounded-lg border border-slate-200 bg-white p-5 shadow-sm 
     <div class="mt-4 grid gap-4 sm:grid-cols-2">
       <div class="sm:col-span-2">
         <label class={labelClass} for="landlord-name">
-          Property owner / landlord name <span class="text-brand-danger" aria-hidden="true">*</span>
+          Property owner / landlord name{" "}
+          <span class="text-brand-danger" aria-hidden="true">*</span>
+          <span class="sr-only">(required)</span>
         </label>
-        <input class={inputClass} type="text" id="landlord-name" name="landlord_name" required autocomplete="organization" />
+        <input
+          class={inputClass}
+          type="text"
+          id="landlord-name"
+          name="landlord_name"
+          required
+          autocomplete="name"
+        />
       </div>
       <div class="sm:col-span-2">
         <label class={labelClass} for="company-name">Company / property management name</label>
@@ -62,44 +80,61 @@ const sectionClass = "rounded-lg border border-slate-200 bg-white p-5 shadow-sm 
       </div>
       <div>
         <label class={labelClass} for="contact-person">
-          Contact person <span class="text-brand-danger" aria-hidden="true">*</span>
+          Contact person{" "}
+          <span class="text-brand-danger" aria-hidden="true">*</span>
+          <span class="sr-only">(required)</span>
         </label>
         <input class={inputClass} type="text" id="contact-person" name="contact_person" required autocomplete="name" />
       </div>
       <div>
         <label class={labelClass} for="phone">
-          Phone <span class="text-brand-danger" aria-hidden="true">*</span>
+          Phone{" "}
+          <span class="text-brand-danger" aria-hidden="true">*</span>
+          <span class="sr-only">(required)</span>
         </label>
         <input class={inputClass} type="tel" id="phone" name="phone" required autocomplete="tel" />
       </div>
       <div class="sm:col-span-2">
         <label class={labelClass} for="email">
-          Email <span class="text-brand-danger" aria-hidden="true">*</span>
+          Email{" "}
+          <span class="text-brand-danger" aria-hidden="true">*</span>
+          <span class="sr-only">(required)</span>
         </label>
         <input class={inputClass} type="email" id="email" name="email" required autocomplete="email" />
       </div>
       <div class="sm:col-span-2">
         <label class={labelClass} for="mailing-address">
-          Mailing address <span class="text-brand-danger" aria-hidden="true">*</span>
+          Mailing address{" "}
+          <span class="text-brand-danger" aria-hidden="true">*</span>
+          <span class="sr-only">(required)</span>
         </label>
-        <input class={inputClass} type="text" id="mailing-address" name="mailing_address" required autocomplete="street-address" />
+        <input
+          class={inputClass}
+          type="text"
+          id="mailing-address"
+          name="mailing_address"
+          required
+          autocomplete="street-address"
+        />
       </div>
       <div class="sm:col-span-2">
-        <p class={`${labelClass} mb-2`}>Preferred method of contact</p>
-        <div class="flex flex-wrap gap-4 text-base text-[var(--color-ink)]">
-          <label class="inline-flex items-center gap-2">
-            <input type="radio" name="preferred_contact" value="Phone" class="h-4 w-4 text-brand-primary" />
-            Phone
-          </label>
-          <label class="inline-flex items-center gap-2">
-            <input type="radio" name="preferred_contact" value="Email" class="h-4 w-4 text-brand-primary" />
-            Email
-          </label>
-          <label class="inline-flex items-center gap-2">
-            <input type="radio" name="preferred_contact" value="Either" class="h-4 w-4 text-brand-primary" />
-            Either
-          </label>
-        </div>
+        <fieldset class={nestedFieldsetClass}>
+          <legend class={nestedLegendClass}>Preferred method of contact</legend>
+          <div class="clear-both flex flex-wrap gap-4 text-base text-[var(--color-ink)]">
+            <label class="inline-flex items-center gap-2">
+              <input type="radio" name="preferred_contact" value="Phone" class="h-4 w-4 text-brand-primary" />
+              Phone
+            </label>
+            <label class="inline-flex items-center gap-2">
+              <input type="radio" name="preferred_contact" value="Email" class="h-4 w-4 text-brand-primary" />
+              Email
+            </label>
+            <label class="inline-flex items-center gap-2">
+              <input type="radio" name="preferred_contact" value="Either" class="h-4 w-4 text-brand-primary" />
+              Either
+            </label>
+          </div>
+        </fieldset>
       </div>
     </div>
   </fieldset>
@@ -109,13 +144,17 @@ const sectionClass = "rounded-lg border border-slate-200 bg-white p-5 shadow-sm 
     <div class="mt-4 grid gap-4 sm:grid-cols-2">
       <div class="sm:col-span-2">
         <label class={labelClass} for="property-address">
-          Property address <span class="text-brand-danger" aria-hidden="true">*</span>
+          Property address{" "}
+          <span class="text-brand-danger" aria-hidden="true">*</span>
+          <span class="sr-only">(required)</span>
         </label>
         <input class={inputClass} type="text" id="property-address" name="property_address" required />
       </div>
       <div>
         <label class={labelClass} for="county">
-          County <span class="text-brand-danger" aria-hidden="true">*</span>
+          County{" "}
+          <span class="text-brand-danger" aria-hidden="true">*</span>
+          <span class="sr-only">(required)</span>
         </label>
         <input
           class={inputClass}
@@ -129,33 +168,43 @@ const sectionClass = "rounded-lg border border-slate-200 bg-white p-5 shadow-sm 
         <p class="mt-1.5 text-sm text-slate-600">This program is limited to properties in Camden County.</p>
       </div>
       <div class="sm:col-span-2">
-        <p class={`${labelClass} mb-2`}>
-          Property type <span class="text-brand-danger" aria-hidden="true">*</span>
-        </p>
-        <div class="flex flex-wrap gap-4 text-base text-[var(--color-ink)]">
-          {["Single-family", "Duplex", "Apartment", "Other"].map((type) => (
-            <label class="inline-flex items-center gap-2">
-              <input type="radio" name="property_type" value={type} required class="h-4 w-4 text-brand-primary" />
-              {type}
-            </label>
-          ))}
-        </div>
+        <fieldset class={nestedFieldsetClass}>
+          <legend class={nestedLegendClass}>
+            Property type{" "}
+            <span class="text-brand-danger" aria-hidden="true">*</span>
+            <span class="sr-only">(required)</span>
+          </legend>
+          <div class="clear-both flex flex-wrap gap-4 text-base text-[var(--color-ink)]">
+            {["Single-family", "Duplex", "Apartment", "Other"].map((type) => (
+              <label class="inline-flex items-center gap-2">
+                <input type="radio" name="property_type" value={type} required class="h-4 w-4 text-brand-primary" />
+                {type}
+              </label>
+            ))}
+          </div>
+        </fieldset>
       </div>
       <div>
         <label class={labelClass} for="bedrooms">
-          Number of bedrooms <span class="text-brand-danger" aria-hidden="true">*</span>
+          Number of bedrooms{" "}
+          <span class="text-brand-danger" aria-hidden="true">*</span>
+          <span class="sr-only">(required)</span>
         </label>
         <input class={inputClass} type="number" id="bedrooms" name="bedrooms" min="0" step="1" required />
       </div>
       <div>
         <label class={labelClass} for="bathrooms">
-          Number of bathrooms <span class="text-brand-danger" aria-hidden="true">*</span>
+          Number of bathrooms{" "}
+          <span class="text-brand-danger" aria-hidden="true">*</span>
+          <span class="sr-only">(required)</span>
         </label>
         <input class={inputClass} type="number" id="bathrooms" name="bathrooms" min="0" step="0.5" required />
       </div>
       <div>
         <label class={labelClass} for="monthly-rent">
-          Monthly rent <span class="text-brand-danger" aria-hidden="true">*</span>
+          Monthly rent{" "}
+          <span class="text-brand-danger" aria-hidden="true">*</span>
+          <span class="sr-only">(required)</span>
         </label>
         <input class={inputClass} type="number" id="monthly-rent" name="monthly_rent" min="0" step="0.01" required />
       </div>
@@ -165,7 +214,9 @@ const sectionClass = "rounded-lg border border-slate-200 bg-white p-5 shadow-sm 
       </div>
       <div>
         <label class={labelClass} for="occupancy-status">
-          Current occupancy status <span class="text-brand-danger" aria-hidden="true">*</span>
+          Current occupancy status{" "}
+          <span class="text-brand-danger" aria-hidden="true">*</span>
+          <span class="sr-only">(required)</span>
         </label>
         <select class={inputClass} id="occupancy-status" name="occupancy_status" required>
           <option value="">Select status</option>
@@ -186,7 +237,9 @@ const sectionClass = "rounded-lg border border-slate-200 bg-white p-5 shadow-sm 
     <div class="mt-4 grid gap-4 sm:grid-cols-2">
       <div class="sm:col-span-2">
         <label class={labelClass} for="tenant-name">
-          Name of participating tenant / home seeker <span class="text-brand-danger" aria-hidden="true">*</span>
+          Name of participating tenant / home seeker{" "}
+          <span class="text-brand-danger" aria-hidden="true">*</span>
+          <span class="sr-only">(required)</span>
         </label>
         <input class={inputClass} type="text" id="tenant-name" name="tenant_name" required />
       </div>
@@ -236,24 +289,30 @@ const sectionClass = "rounded-lg border border-slate-200 bg-white p-5 shadow-sm 
     <legend class="px-1 text-lg font-bold text-brand-primary">Risk Mitigation Request</legend>
     <div class="mt-4 space-y-4">
       <div>
-        <p class={`${labelClass} mb-2`}>
-          What are you requesting assistance for? <span class="text-brand-danger" aria-hidden="true">*</span>
-        </p>
-        <div class="flex flex-col gap-2 text-base text-[var(--color-ink)] sm:flex-row sm:flex-wrap sm:gap-4">
-          {["Vacancy loss", "Property damage", "Unpaid rent"].map((choice) => (
-            <label class="inline-flex items-center gap-2">
-              <input type="checkbox" name="request_types" value={choice} class="h-4 w-4 rounded text-brand-primary" />
-              {choice}
-            </label>
-          ))}
-        </div>
-        <p id="request-types-error" class="mt-2 hidden text-sm font-semibold text-brand-danger">
+        <fieldset class={nestedFieldsetClass}>
+          <legend class={nestedLegendClass}>
+            What are you requesting assistance for?{" "}
+            <span class="text-brand-danger" aria-hidden="true">*</span>
+            <span class="sr-only">(required)</span>
+          </legend>
+          <div class="clear-both flex flex-col gap-2 text-base text-[var(--color-ink)] sm:flex-row sm:flex-wrap sm:gap-4">
+            {["Vacancy loss", "Property damage", "Unpaid rent"].map((choice) => (
+              <label class="inline-flex items-center gap-2">
+                <input type="checkbox" name="request_types" value={choice} class="h-4 w-4 rounded text-brand-primary" />
+                {choice}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <p id="request-types-error" class="mt-2 hidden text-sm font-semibold text-brand-danger" role="alert">
           Please select at least one type of assistance.
         </p>
       </div>
       <div class="max-w-xs">
         <label class={labelClass} for="amount-requested">
-          Amount requested <span class="text-brand-danger" aria-hidden="true">*</span>
+          Amount requested{" "}
+          <span class="text-brand-danger" aria-hidden="true">*</span>
+          <span class="sr-only">(required)</span>
         </label>
         <input class={inputClass} type="number" id="amount-requested" name="amount_requested" min="0" step="0.01" required />
       </div>
@@ -261,6 +320,7 @@ const sectionClass = "rounded-lg border border-slate-200 bg-white p-5 shadow-sm 
         <label class={labelClass} for="circumstances">
           Please explain the circumstances surrounding your request{" "}
           <span class="text-brand-danger" aria-hidden="true">*</span>
+          <span class="sr-only">(required)</span>
         </label>
         <textarea class={inputClass} id="circumstances" name="circumstances" rows="5" required></textarea>
       </div>
@@ -294,7 +354,9 @@ const sectionClass = "rounded-lg border border-slate-200 bg-white p-5 shadow-sm 
           multiple
           accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,application/pdf,image/jpeg,image/png,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
         />
-        <p class="mt-1.5 text-sm text-slate-600">Accepted: PDF, JPG, PNG, DOC, DOCX. Multiple files allowed.</p>
+        <p class="mt-1.5 text-sm text-slate-600">
+          Accepted: PDF, JPG, PNG, DOC, DOCX. Multiple files allowed. Max 10 MB per file, 25 MB total.
+        </p>
       </div>
     </div>
   </fieldset>
@@ -316,7 +378,9 @@ const sectionClass = "rounded-lg border border-slate-200 bg-white p-5 shadow-sm 
           class="mt-1 h-4 w-4 flex-none rounded text-brand-primary"
         />
         <span>
-          I agree to the certification above. <span class="text-brand-danger" aria-hidden="true">*</span>
+          I agree to the certification above.{" "}
+          <span class="text-brand-danger" aria-hidden="true">*</span>
+          <span class="sr-only">(required)</span>
         </span>
       </label>
     </div>
@@ -354,6 +418,10 @@ const sectionClass = "rounded-lg border border-slate-200 bg-white p-5 shadow-sm 
       if (checked.length === 0) {
         event.preventDefault();
         requestTypesError?.classList.remove("hidden");
+        const firstCheckbox = form.querySelector(
+          'input[name="request_types"]',
+        ) as HTMLInputElement | null;
+        firstCheckbox?.focus();
         requestTypesError?.scrollIntoView({ behavior: "smooth", block: "center" });
         return;
       }
@@ -372,12 +440,21 @@ const sectionClass = "rounded-lg border border-slate-200 bg-white p-5 shadow-sm 
           headers: { Accept: "application/json" },
         });
 
-        if (!response.ok) {
-          throw new Error("Submission failed");
+        let payload: { ok?: boolean; error?: string } | null = null;
+        try {
+          payload = await response.json();
+        } catch {
+          payload = null;
+        }
+
+        if (!response.ok || payload?.ok === false) {
+          throw new Error(payload?.error || "Submission failed");
         }
 
         form.classList.add("hidden");
         success?.classList.remove("hidden");
+        const successHeading = document.getElementById("rmf-success-heading");
+        successHeading?.focus();
         success?.scrollIntoView({ behavior: "smooth", block: "start" });
       } catch {
         if (statusEl) {
