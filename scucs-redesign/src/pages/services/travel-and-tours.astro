@@ -1,22 +1,117 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
 import ServiceDetail from "../../components/ServiceDetail.astro";
 import { services } from "../../data/services";
 import { path } from "../../utils/path";
+import dayTripsPhoto from "../../assets/travel/day-trips.jpg";
+import overnightTripsPhoto from "../../assets/travel/overnight-trips.jpg";
+import cruisesPhoto from "../../assets/travel/cruises.jpg";
 
 const service = services.find((s) => s.id === "travel-and-tours")!;
+
+const tripTypes = [
+  {
+    title: "Day Trips",
+    description: "One-day outings with transportation, entertainment, a trained escort, and a meal on most trips.",
+    image: dayTripsPhoto,
+    alt: "Travelers looking out over scenic hills during a daytime group outing",
+  },
+  {
+    title: "Overnight Trips",
+    description: "Multi-day getaways with lodging, guided experiences, and the comfort of traveling with SCUCS.",
+    image: overnightTripsPhoto,
+    alt: "Welcoming hotel exterior with palm trees for an overnight group trip destination",
+  },
+  {
+    title: "Cruises",
+    description: "Ocean and river cruise packages planned for comfort, connection, and memorable destinations.",
+    image: cruisesPhoto,
+    alt: "Cruise ship sailing on open water under a clear sky",
+  },
+];
 ---
 
 <Layout title={service.title} description={service.intro}>
   <section class="bg-brand-sky/10">
     <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-      <a href={path("/services")} class="inline-flex items-center gap-1 text-sm font-semibold text-brand-primary hover:underline">
+      <a href={path("/services")} class="inline-flex items-center gap-1 text-sm font-semibold text-brand-primary hover:underline focus:outline-none focus:ring-2 focus:ring-brand-primary/40">
         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
         </svg>
         All Services
       </a>
       <h1 class="mt-4 text-4xl font-extrabold tracking-tight text-brand-primary sm:text-5xl">{service.title}</h1>
+      <p class="mt-4 max-w-3xl text-lg leading-relaxed text-[var(--color-ink)]">
+        Affordable day trips, overnight getaways, and cruises — open to everyone, with no age or residency requirement.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="catalog-heading" class="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
+    <div class="grid gap-6 lg:grid-cols-5">
+      <a
+        href="http://www.communitytourstravel.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group relative overflow-hidden rounded-2xl bg-brand-primary px-6 py-10 text-white shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-accent focus:ring-offset-2 lg:col-span-3 sm:px-10"
+      >
+        <p class="text-sm font-semibold uppercase tracking-wide text-brand-sky">Senior Community Tours</p>
+        <h2 id="catalog-heading" class="mt-3 text-3xl font-extrabold sm:text-4xl">
+          Interactive Trip Catalog
+        </h2>
+        <p class="mt-4 max-w-xl text-lg leading-relaxed text-slate-100">
+          Browse current day trips, overnight destinations, and cruises. New offerings are posted about every two weeks.
+        </p>
+        <span class="mt-8 inline-flex items-center gap-2 rounded-md bg-white px-5 py-3 text-base font-bold text-brand-primary shadow-sm group-hover:bg-slate-100">
+          Open the Trip Catalog
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+          <span class="sr-only">(opens in a new tab)</span>
+        </span>
+      </a>
+
+      <div class="rounded-2xl border border-slate-200 bg-white px-6 py-8 shadow-sm lg:col-span-2 sm:px-8">
+        <h2 class="text-2xl font-extrabold text-brand-primary">Trip Book</h2>
+        <p class="mt-3 text-base leading-relaxed text-[var(--color-ink)]">
+          Published three times a year. Pick one up free at the SCUCS office or browse online. To have a book mailed,
+          send a $3 check for postage.
+        </p>
+        <p class="mt-5 text-base font-semibold text-brand-primary">
+          Questions or reservations:{" "}
+          <a href="tel:+18564561121" class="underline hover:no-underline focus:outline-none focus:ring-2 focus:ring-brand-primary/40">
+            (856) 456-1121
+          </a>
+          , ext. 1124
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="trip-types-heading" class="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
+    <div class="max-w-3xl">
+      <h2 id="trip-types-heading" class="text-3xl font-extrabold text-brand-primary">Ways to travel with us</h2>
+      <p class="mt-3 text-lg leading-relaxed text-[var(--color-ink)]">
+        Choose the outing that fits your schedule — from a single day away to a longer cruise adventure.
+      </p>
+    </div>
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      {tripTypes.map((trip) => (
+        <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <Image
+            src={trip.image}
+            alt={trip.alt}
+            widths={[400, 600, 800]}
+            sizes="(min-width: 768px) 33vw, 100vw"
+            class="aspect-4/3 w-full object-cover"
+          />
+          <div class="p-5">
+            <h3 class="text-xl font-bold text-brand-primary">{trip.title}</h3>
+            <p class="mt-2 text-base leading-relaxed text-[var(--color-ink)]">{trip.description}</p>
+          </div>
+        </article>
+      ))}
     </div>
   </section>
 
@@ -32,7 +127,7 @@ const service = services.find((s) => s.id === "travel-and-tours")!;
       </p>
       <a
         href={path("/services")}
-        class="mt-6 inline-block rounded-md bg-brand-primary px-6 py-3 text-lg font-bold text-white shadow-sm hover:bg-brand-primary-dark"
+        class="mt-6 inline-block rounded-md bg-brand-primary px-6 py-3 text-lg font-bold text-white shadow-sm hover:bg-brand-primary-dark focus:outline-none focus:ring-2 focus:ring-brand-primary/40 focus:ring-offset-2"
       >
         View All Services
       </a>

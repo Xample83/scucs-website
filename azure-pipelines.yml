@@ -1,6 +1,10 @@
 # Azure Static Web Apps deploy for the Astro site + managed Functions API.
 # Triggers on frontend and API changes. Requires the Azure Static Web Apps
 # deployment token in the `AZURE_STATIC_WEB_APPS_API_TOKEN` pipeline variable/secret.
+#
+# The Astro site is built here with Node 22 (matching scucs-redesign engines),
+# then AzureStaticWebApp@0 deploys the prebuilt dist/ plus the managed API.
+# Keep staticwebapp.config.json apiRuntime at node:20 for the Functions runtime.
 
 trigger:
   branches:
@@ -32,7 +36,7 @@ steps:
     submodules: true
 
   - task: NodeTool@0
-    displayName: Use Node.js 20
+    displayName: Use Node.js 20 (API verify)
     inputs:
       versionSpec: "20.x"
 
@@ -42,13 +46,22 @@ steps:
     workingDirectory: api
     displayName: Install and verify API
 
-  - task: AzureStaticWebApp@0
-    displayName: Build and deploy Static Web App
+  - task: NodeTool@0
+    displayName: Use Node.js 22 (Astro site)
     inputs:
-      app_location: "scucs-redesign"
+      versionSpec: "22.x"
+
+  - script: |
+      npm ci
+      npm run build
+    workingDirectory: scucs-redesign
+    displayName: Install and build Astro site
+
+  - task: AzureStaticWebApp@0
+    displayName: Deploy Static Web App
+    inputs:
+      app_location: "scucs-redesign/dist"
       api_location: "api"
-      output_location: "dist"
+      output_location: ""
+      skip_app_build: true
       azure_static_web_apps_api_token: $(AZURE_STATIC_WEB_APPS_API_TOKEN)
-    env:
-      # Optional frontend override for the landlord fund API endpoint.
-      PUBLIC_LANDLORD_FUND_API_URL: $(PUBLIC_LANDLORD_FUND_API_URL)

@@ -1,0 +1,167 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import { path } from "../../../utils/path";
+
+const pageTitle = "CG Hopper";
+const description =
+  "Free, on-demand, curb-to-curb accessible shared rides for seniors (60+) and people with disabilities in Camden and Gloucester Counties.";
+---
+
+<Layout title={pageTitle} description={description}>
+  <section class="bg-brand-sky/10">
+    <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <a
+        href={path("/services/transportation")}
+        class="inline-flex items-center gap-1 text-sm font-semibold text-brand-primary hover:underline focus:outline-none focus:ring-2 focus:ring-brand-primary/40"
+      >
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+        Transportation — SEN-HAN Transit
+      </a>
+      <h1 class="mt-4 text-4xl font-extrabold tracking-tight text-brand-primary sm:text-5xl">CG Hopper</h1>
+      <p class="mt-4 max-w-3xl text-lg leading-relaxed text-[var(--color-ink)]">
+        Free, on-demand, curb-to-curb accessible shared-ride service in Camden and Gloucester Counties.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-3xl">
+      <p class="text-lg leading-relaxed text-[var(--color-ink)]">
+        CG Hopper is an 18-month pilot from NJ TRANSIT, SCUCS, Camden County, and Gloucester County, operated by Via with
+        five ADA-accessible Toyota Sienna minivans. Rides connect to NJ TRANSIT bus, rail, light rail, and Access Link.
+      </p>
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-lg font-bold text-brand-primary">Hours</h2>
+          <p class="mt-2 text-base leading-relaxed text-[var(--color-ink)]">
+            Monday through Saturday, 9:00 AM to 7:00 PM
+          </p>
+        </div>
+        <div class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-lg font-bold text-brand-primary">Cost</h2>
+          <p class="mt-2 text-base leading-relaxed text-[var(--color-ink)]">
+            Free for eligible riders
+          </p>
+        </div>
+      </div>
+
+      <section aria-labelledby="eligibility-heading" class="mt-10">
+        <h2 id="eligibility-heading" class="text-2xl font-extrabold text-brand-primary">Eligibility</h2>
+        <p class="mt-3 text-base leading-relaxed text-[var(--color-ink)]">
+          Seniors (60+) and people with disabilities who live in Camden or Gloucester Counties. Current SCUCS and county
+          riders are automatically enrolled. New riders register once:
+        </p>
+        <ul class="mt-4 space-y-3 text-base leading-relaxed text-[var(--color-ink)]">
+          <li class="flex gap-2">
+            <svg class="mt-1 h-4 w-4 flex-none text-brand-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>
+              <strong class="text-brand-primary">Camden County:</strong> Contact SCUCS at{" "}
+              <a href="tel:+18564563344" class="font-semibold text-brand-primary underline hover:no-underline focus:outline-none focus:ring-2 focus:ring-brand-primary/40">(856) 456-3344</a>
+              {" "}or{" "}
+              <a href="mailto:scucs@scucs.org" class="font-semibold text-brand-primary underline hover:no-underline focus:outline-none focus:ring-2 focus:ring-brand-primary/40">scucs@scucs.org</a>.
+              Physician verification is required for disability eligibility.
+            </span>
+          </li>
+          <li class="flex gap-2">
+            <svg class="mt-1 h-4 w-4 flex-none text-brand-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>
+              <strong class="text-brand-primary">Gloucester County:</strong> Call the Division of Transportation Services at{" "}
+              <a href="tel:+18566868355" class="font-semibold text-brand-primary underline hover:no-underline focus:outline-none focus:ring-2 focus:ring-brand-primary/40">(856) 686-8355</a>.
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="book-heading" class="mt-10">
+        <h2 id="book-heading" class="text-2xl font-extrabold text-brand-primary">How to book</h2>
+        <p class="mt-3 text-base leading-relaxed text-[var(--color-ink)]">
+          CG Hopper is on-demand. Book 30 to 60 minutes before departure — no advance reservations.
+        </p>
+        <ul class="mt-4 space-y-3 text-base leading-relaxed text-[var(--color-ink)]">
+          <li class="flex gap-2">
+            <svg class="mt-1 h-4 w-4 flex-none text-brand-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>
+              Download the{" "}
+              <a
+                href="https://apps.apple.com/us/app/cg-hopper/id6819818538"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-semibold text-brand-primary underline hover:no-underline focus:outline-none focus:ring-2 focus:ring-brand-primary/40"
+              >
+                CG Hopper app on the iOS App Store
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+              {" "}or learn more on the{" "}
+              <a
+                href="https://city.ridewithvia.com/cghopper"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-semibold text-brand-primary underline hover:no-underline focus:outline-none focus:ring-2 focus:ring-brand-primary/40"
+              >
+                Via CG Hopper service page
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>.
+            </span>
+          </li>
+          <li class="flex gap-2">
+            <svg class="mt-1 h-4 w-4 flex-none text-brand-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>
+              Book by phone at{" "}
+              <a href="tel:+18562493455" class="font-semibold text-brand-primary underline hover:no-underline focus:outline-none focus:ring-2 focus:ring-brand-primary/40">(856) 249-3455</a>
+              {" "}or email{" "}
+              <a href="mailto:support-cghopper@ridewithvia.com" class="font-semibold text-brand-primary underline hover:no-underline focus:outline-none focus:ring-2 focus:ring-brand-primary/40">support-cghopper@ridewithvia.com</a>.
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="access-heading" class="mt-10">
+        <h2 id="access-heading" class="text-2xl font-extrabold text-brand-primary">Accessibility</h2>
+        <p class="mt-3 text-base leading-relaxed text-[var(--color-ink)]">
+          All CG Hopper vehicles are ADA-accessible. Set wheelchair access in your app profile, or call{" "}
+          <a href="tel:+18562493455" class="font-semibold text-brand-primary underline hover:no-underline focus:outline-none focus:ring-2 focus:ring-brand-primary/40">856-249-3455</a>
+          {" "}to update your mobility needs. Companions, personal care attendants, and service animals are welcome.
+        </p>
+      </section>
+
+      <p class="mt-10 rounded-lg bg-brand-primary/5 p-4 text-base font-semibold text-brand-primary">
+        Official service details:{" "}
+        <a
+          href="https://city.ridewithvia.com/cghopper"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline hover:no-underline focus:outline-none focus:ring-2 focus:ring-brand-primary/40"
+        >
+          city.ridewithvia.com/cghopper
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="cta-heading" class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+    <div class="rounded-2xl bg-brand-sky/10 px-6 py-12 text-center sm:px-12">
+      <h2 id="cta-heading" class="text-2xl font-extrabold text-brand-primary sm:text-3xl">More Transportation Options</h2>
+      <p class="mx-auto mt-3 max-w-2xl text-lg text-[var(--color-ink)]">
+        Learn about SEN-HAN Transit reservation rides, shopping trips, and rider policies.
+      </p>
+      <a
+        href={path("/services/transportation")}
+        class="mt-6 inline-block rounded-md bg-brand-primary px-6 py-3 text-lg font-bold text-white shadow-sm hover:bg-brand-primary-dark focus:outline-none focus:ring-2 focus:ring-brand-primary/40 focus:ring-offset-2"
+      >
+        Back to Transportation
+      </a>
+    </div>
+  </section>
+</Layout>

@@ -153,6 +153,19 @@ export const services: ServiceData[] = [
         ],
       },
     ],
+    documentGroups: [
+      {
+        label: "NJ DDD Referral Form",
+        description:
+          "Download the Support Coordination Agency Change / Referral Form. Completed forms are submitted to the New Jersey Division of Developmental Disabilities (NJ DDD).",
+        links: [
+          {
+            label: "Support Coordination Agency Change / Referral Form (NJ DDD PDF)",
+            href: "/docs/DDD-Referral-Form.pdf",
+          },
+        ],
+      },
+    ],
     contactNote: "Call (856) 456-1121 to request a referral form or ask about eligibility.",
   },
   {
@@ -219,6 +232,15 @@ export const services: ServiceData[] = [
     intro:
       "SEN-HAN Transit provides coordinated paratransit services for older adults (60+) and individuals with certified disabilities in Camden and Burlington counties, including rides to medical appointments, shopping, and the VA Hospital in Philadelphia.",
     programGroups: [
+      {
+        label: "CG Hopper",
+        items: [
+          {
+            label: "Learn about free on-demand CG Hopper rides in Camden and Gloucester Counties",
+            href: "/services/transportation/cg-hopper",
+          },
+        ],
+      },
       {
         label: "Camden County",
         items: ["General transit: (856) 456-3344", "Weekly shopping trips: (856) 456-1148"],
@@ -327,7 +349,7 @@ export const services: ServiceData[] = [
       "Our trip offerings are updated regularly, so check back often for new destinations.",
     ],
     pickupLocation: {
-      address: "537 Nicholson Road, Audubon, NJ 08106",
+      address: "537 W Nicholson Road, Audubon, NJ 08106",
       addressNote: "Unless otherwise noted, all trips leave from the SCUCS office, opposite the Audubon Towers Senior Housing Complex.",
       directions: [
         {
@@ -367,11 +389,11 @@ export const services: ServiceData[] = [
       },
       {
         q: "Where do trips leave from?",
-        a: "All trips leave from the SCUCS office at 537 Nicholson Road, Audubon, NJ 08106, unless otherwise noted.",
+        a: "All trips leave from the SCUCS office at 537 W Nicholson Road, Audubon, NJ 08106, unless otherwise noted.",
       },
       {
         q: "How often is the Trip Book published, and how do I get one?",
-        a: "Trip books are published three times a year. If you've traveled with us in the past year, you'll automatically receive one. Otherwise, send a $3 check to cover postage, or pick one up free at our office or a community site.",
+        a: "Trip books are published three times a year and are free at the SCUCS office or online. If you've traveled with us in the past year, you'll automatically receive one. To have a book mailed, send a $3 check to SCUCS for postage, or call (856) 456-1121, extension 1124.",
       },
       {
         q: "Should I get trip insurance?",
