@@ -2,7 +2,7 @@
 
 interface ImportMetaEnv {
   readonly PUBLIC_GA_MEASUREMENT_ID?: string;
-  readonly PUBLIC_FORMSPREE_LANDLORD_FUND_URL?: string;
+  readonly PUBLIC_LANDLORD_FUND_API_URL?: string;
 }
 
 interface ImportMeta {

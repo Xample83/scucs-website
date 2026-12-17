@@ -1,0 +1,15 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "BLOB_CONNECTION_STRING": "<Azure Blob Storage connection string>",
+    "BLOB_CONTAINER_NAME": "landlord-fund-submissions",
+    "SMTP_HOST": "<SMTP host>",
+    "SMTP_PORT": "587",
+    "SMTP_USER": "<SMTP username>",
+    "SMTP_PASS": "<SMTP password>",
+    "SMTP_FROM": "noreply@scucs.org",
+    "SMTP_TO": "landlordfund@scucs.org"
+  }
+}
